@@ -16,6 +16,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { formatDisplayDate } from "@/lib/schedule";
+import { hasEveningSchedule } from "@/lib/schedule-overrides";
 
 interface ServiceOption {
   id: string;
@@ -648,8 +649,14 @@ export default function Booking() {
                 <div className="font-semibold text-amber flex items-center gap-1.5 mb-1">
                   <Sparkles size={12} /> Studio Öffnungszeiten
                 </div>
-                <div>Mo–Fr: 15:30 – 21:30 Uhr</div>
-                <div>Sa–So: 13:00 – 21:00 Uhr</div>
+                {hasEveningSchedule(selectedDate) ? (
+                  <div>Für diesen Tag: Terminbeginn um 19:30, 20:30, 21:30 oder 22:00 Uhr</div>
+                ) : (
+                  <>
+                    <div>Mo–Fr: 15:30 – 21:30 Uhr</div>
+                    <div>Sa–So: 13:00 – 21:00 Uhr</div>
+                  </>
+                )}
               </div>
             </div>
 

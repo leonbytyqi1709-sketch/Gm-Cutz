@@ -1,3 +1,5 @@
+import { EVENING_SLOTS, hasEveningSchedule } from "./schedule-overrides";
+
 export interface DaySchedule {
   dayName: string;
   isOpen: boolean;
@@ -21,6 +23,10 @@ export const OPENING_HOURS = {
  * Liefert die verfügbaren Zeitslots für ein bestimmtes Datum (YYYY-MM-DD).
  */
 export function getSlotsForDate(dateStr: string): string[] {
+  if (hasEveningSchedule(dateStr)) {
+    return [...EVENING_SLOTS];
+  }
+
   const [year, month, day] = dateStr.split("-").map(Number);
   const date = new Date(year, month - 1, day);
   const dayOfWeek = date.getDay(); // 0 = Sonntag, 1 = Montag, ..., 6 = Samstag
