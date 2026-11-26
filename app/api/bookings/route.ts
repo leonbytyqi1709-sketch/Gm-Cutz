@@ -26,9 +26,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Service, Datum und Uhrzeit sind erforderlich." }, { status: 400 });
     }
 
-    if (hasEveningSchedule(date) && !getSlotsForDate(date).includes(time)) {
+    if (!getSlotsForDate(date).includes(time)) {
       return NextResponse.json(
-        { error: "An diesem Tag sind nur Termine um 19:30, 20:30, 21:30 und 22:00 Uhr möglich." },
+        { error: "Dieser Zeitslot ist an diesem Tag nicht verfügbar (spätester Termin ist 19:00 Uhr)." },
         { status: 400 }
       );
     }

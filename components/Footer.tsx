@@ -129,11 +129,11 @@ export default function Footer() {
               </div>
               <div className="flex justify-between">
                 <span>Mo — Fr:</span>
-                <span className="font-semibold text-warm">15:30 — 21:30 Uhr</span>
+                <span className="font-semibold text-warm">15:30 — 19:30 Uhr</span>
               </div>
               <div className="flex justify-between">
                 <span>Sa — So:</span>
-                <span className="font-semibold text-warm">13:00 — 21:00 Uhr</span>
+                <span className="font-semibold text-warm">13:00 — 19:30 Uhr</span>
               </div>
             </div>
           </div>

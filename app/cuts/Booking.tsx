@@ -653,8 +653,8 @@ export default function Booking() {
                   <div>Für diesen Tag: Terminbeginn um 19:30, 20:30, 21:30 oder 22:00 Uhr</div>
                 ) : (
                   <>
-                    <div>Mo–Fr: 15:30 – 21:30 Uhr</div>
-                    <div>Sa–So: 13:00 – 21:00 Uhr</div>
+                    <div>Mo–Fr: 15:30 – 19:30 Uhr</div>
+                    <div>Sa–So: 13:00 – 19:30 Uhr</div>
                   </>
                 )}
               </div>

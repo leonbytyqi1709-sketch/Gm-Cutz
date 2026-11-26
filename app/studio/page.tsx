@@ -171,8 +171,8 @@ export default function StudioPage() {
                 <div>
                   <p className="text-xs font-bold text-warm">ÖFFNUNGSZEITEN & SLOTS</p>
                   <div className="mt-1.5 space-y-1 text-xs text-muted">
-                    <p><strong className="text-warm">Mo — Fr:</strong> 15:30 — 21:30 Uhr</p>
-                    <p><strong className="text-warm">Sa — So:</strong> 13:00 — 21:00 Uhr</p>
+                    <p><strong className="text-warm">Mo — Fr:</strong> 15:30 — 19:30 Uhr</p>
+                    <p><strong className="text-warm">Sa — So:</strong> 13:00 — 19:30 Uhr</p>
                     <p className="text-[11px] text-amber/80 pt-1">Ausschließlich mit persönlicher Voranmeldung.</p>
                   </div>
                 </div>
