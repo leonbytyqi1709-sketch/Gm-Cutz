@@ -28,7 +28,7 @@ export async function POST(request: Request) {
 
     if (!getSlotsForDate(date).includes(time)) {
       return NextResponse.json(
-        { error: "Dieser Zeitslot ist an diesem Tag nicht verfügbar (spätester Termin ist 19:00 Uhr)." },
+        { error: "Dieser Zeitslot ist an diesem Tag nicht verfügbar." },
         { status: 400 }
       );
     }
