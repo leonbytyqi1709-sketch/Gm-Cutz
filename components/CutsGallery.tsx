@@ -14,20 +14,25 @@ export interface CutImageItem {
 }
 
 export const cutsData: CutImageItem[] = [
-  // Taper Fade (6)
+  // Taper Fade (9)
   { id: "taper-1", src: "/images/cuts/taper-fade-1.jpg", category: "Taper Fade", alt: "Taper Fade Signature Cut" },
   { id: "taper-2", src: "/images/cuts/taper-fade-2.jpg", category: "Taper Fade", alt: "Taper Fade Signature Cut" },
   { id: "taper-3", src: "/images/cuts/taper-fade-3.jpg", category: "Taper Fade", alt: "Taper Fade Signature Cut" },
   { id: "taper-4", src: "/images/cuts/taper-fade-4.jpg", category: "Taper Fade", alt: "Taper Fade Signature Cut" },
   { id: "taper-5", src: "/images/cuts/taper-fade-5.jpg", category: "Taper Fade", alt: "Taper Fade Signature Cut" },
   { id: "taper-6", src: "/images/cuts/taper-fade-6.jpg", category: "Taper Fade", alt: "Taper Fade Signature Cut" },
+  { id: "taper-7", src: "/images/cuts/taper-fade-7.jpg", category: "Taper Fade", alt: "Taper Fade Signature Cut" },
+  { id: "taper-8", src: "/images/cuts/taper-fade-8.jpg", category: "Taper Fade", alt: "Taper Fade Signature Cut" },
+  { id: "taper-9", src: "/images/cuts/taper-fade-9.jpg", category: "Taper Fade", alt: "Taper Fade Signature Cut" },
 
-  // Mid Fade (5)
+  // Mid Fade (7)
   { id: "mid-1", src: "/images/cuts/mid-fade-1.jpg", category: "Mid Fade", alt: "Mid Fade Signature Cut" },
   { id: "mid-2", src: "/images/cuts/mid-fade-2.jpg", category: "Mid Fade", alt: "Mid Fade Signature Cut" },
   { id: "mid-3", src: "/images/cuts/mid-fade-3.jpg", category: "Mid Fade", alt: "Mid Fade Signature Cut" },
   { id: "mid-5", src: "/images/cuts/mid-fade-5.jpg", category: "Mid Fade", alt: "Mid Fade Signature Cut" },
   { id: "mid-6", src: "/images/cuts/mid-fade-6.jpg", category: "Mid Fade", alt: "Mid Fade Signature Cut" },
+  { id: "mid-7", src: "/images/cuts/mid-fade-7.jpg", category: "Mid Fade", alt: "Mid Fade Signature Cut" },
+  { id: "mid-8", src: "/images/cuts/mid-fade-8.jpg", category: "Mid Fade", alt: "Mid Fade Signature Cut" },
 
   // Burst Fade (3)
   { id: "burst-1", src: "/images/cuts/burstfade-1.jpg", category: "Burst Fade", alt: "Burst Fade Signature Cut" },

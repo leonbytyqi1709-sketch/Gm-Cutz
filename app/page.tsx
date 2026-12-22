@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Scissors, Shirt, Sparkles, ArrowRight, Calendar } from "lucide-react";

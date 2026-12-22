@@ -1,3 +1,5 @@
+"use client";
+
 import { Scissors, Sparkles, CheckCircle2, HelpCircle } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import Booking from "./Booking";
