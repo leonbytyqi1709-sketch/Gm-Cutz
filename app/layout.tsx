@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GMCUTZ × TRESSA — Precision Cuts. Exclusive Vibes.",
+  title: "GM-CUTZ — Online Terminbuchung",
   description:
-    "Gmcutz Barber Studio & TRESSA Streetwear — exklusives Keller-Studio, Signature Cuts, Streetwear & Grooming Essentials.",
+    "Buche deinen persönlichen 1-on-1 Termin bei GM-CUTZ. Service, Wunschdatum und freien Zeitslot wählen — sofortige E-Mail-Bestätigung inkl. .ics Kalenderdatei.",
 };
 
 export default function RootLayout({
@@ -31,11 +29,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-matte text-white">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );
 }
-

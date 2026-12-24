@@ -30,11 +30,20 @@ body {
 /* ---- Ambient luxury background effects ---- */
 .hero-halo {
   background: radial-gradient(
-    ellipse 70% 50% at 50% 30%,
-    rgba(232, 186, 132, 0.08),
-    rgba(14, 14, 17, 0.4) 60%,
+    ellipse 68% 48% at 50% 0%,
+    rgba(232, 186, 132, 0.12),
+    rgba(20, 20, 24, 0.35) 55%,
     transparent 85%
   );
+}
+
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
 }
 
 .gold-gradient-text {
@@ -43,46 +52,8 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-.silver-gradient-text {
-  background: linear-gradient(135deg, #ffffff 0%, #d1d1db 50%, #8a8a99 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .text-glow {
   text-shadow: 0 0 25px rgba(232, 186, 132, 0.35);
-}
-
-.minimal-card,
-.glow-border {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.minimal-card:hover,
-.glow-border:hover {
-  border-color: rgba(232, 186, 132, 0.35);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 20px -5px rgba(232, 186, 132, 0.1);
-}
-
-/* ---- Smooth Marquee ---- */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
 }
 
 /* ---- Shimmer Button Effect ---- */
@@ -98,12 +69,12 @@ body {
 .btn-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(232, 186, 132, 0.15) 0%,
-    rgba(255, 246, 232, 0.35) 50%,
-    rgba(232, 186, 132, 0.15) 100%
+    rgba(232, 186, 132, 0.16) 0%,
+    rgba(255, 246, 232, 0.34) 50%,
+    rgba(232, 186, 132, 0.16) 100%
   );
   background-size: 200% 100%;
-  animation: shimmer 3s infinite;
+  animation: shimmer 3.2s infinite;
 }
 
 ::selection {
@@ -124,4 +95,3 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #3a3a42;
 }
-

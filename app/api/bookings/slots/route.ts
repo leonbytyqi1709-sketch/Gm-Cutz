@@ -1,44 +1,35 @@
 import { NextResponse } from "next/server";
-import { getSlotsForDate } from "@/lib/schedule";
-import { getBookingsByDate } from "@/lib/db";
+import {
+  MIN_LEAD_TIME_MINUTES,
+  findBlockedBooking,
+  getBerlinTime,
+  getSlotsForDate,
+  isValidDateString,
+} from "@/lib/schedule";
+import { DatabaseUnavailableError, getBookingsByDate } from "@/lib/db";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-/**
- * Ermittelt das aktuelle Datum & die Minuten in deutscher Zeitzone (Europe/Berlin)
- */
-function getBerlinTime() {
-  const now = new Date();
-  const formatter = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Berlin",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
-  const parts = formatter.formatToParts(now);
-  const getPart = (type: string) => parts.find((p) => p.type === type)?.value || "";
-  const year = getPart("year");
-  const month = getPart("month");
-  const day = getPart("day");
-  const hour = parseInt(getPart("hour") || "0", 10);
-  const minute = parseInt(getPart("minute") || "0", 10);
-
-  return {
-    todayStr: `${year}-${month}-${day}`,
-    currentMinutes: hour * 60 + minute,
-  };
-}
-
 export async function GET(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(`slots:${ip}`, 60, 60 * 1000);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Zu viele Anfragen. Bitte warte einen kurzen Moment." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(limit.retryAfterSeconds) },
+        }
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const dateStr = searchParams.get("date");
 
-    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    if (!isValidDateString(dateStr)) {
       return NextResponse.json(
         { error: "Ungültiges oder fehlendes Datumsformat (erwartet: YYYY-MM-DD)" },
         { status: 400 }
@@ -48,35 +39,16 @@ export async function GET(request: Request) {
     // Verfügbare Zeitslots laut Öffnungszeiten ermitteln
     const baseSlots = getSlotsForDate(dateStr);
 
-    // Bestehende Buchungen für dieses Datum abrufen
-    let bookedTimes = new Set<string>();
-    let existingBookings: any[] = [];
-    try {
-      existingBookings = await getBookingsByDate(dateStr);
-      bookedTimes = new Set(existingBookings.map((b) => b.time));
-    } catch (dbErr) {
-      console.error("[Slots API] Error fetching booked times:", dbErr);
-    }
+    // Bestehende Buchungen & Dashboard-Sperren abrufen (kein stiller Leer-Fallback bei DB-Ausfall)
+    const existingBookings = await getBookingsByDate(dateStr);
+    const bookedTimes = new Set(existingBookings.map((b) => b.time));
 
     // Prüfen, ob das Datum in der Vergangenheit liegt oder heute ist (in Berliner Zeit)
     const { todayStr, currentMinutes } = getBerlinTime();
     const isToday = dateStr === todayStr;
     const isPast = dateStr < todayStr;
 
-    // Erkennen, ob der Tag vom Studio gesperrt wurde (Urlaub, freier Tag, Feierabend)
-    const blockedBooking = existingBookings.find(
-      (b) =>
-        b.status === "blocked" &&
-        (b.id?.startsWith("GM-LOCK-") ||
-          b.name?.includes("STUDIO GESPERRT") ||
-          b.service?.toLowerCase().includes("gesperrt") ||
-          b.service?.toLowerCase().includes("feierabend") ||
-          (b.notes &&
-            (b.notes.toLowerCase().includes("gesperrt") ||
-              b.notes.toLowerCase().includes("feierabend") ||
-              b.notes.toLowerCase().includes("urlaub") ||
-              b.notes.toLowerCase().includes("frei"))))
-    );
+    const blockedBooking = findBlockedBooking(existingBookings);
     const isDayBlocked = !!blockedBooking;
     const blockedReason = blockedBooking?.notes || "Studio an diesem Tag geschlossen";
 
@@ -88,8 +60,7 @@ export async function GET(request: Request) {
       } else if (isToday) {
         const [h, m] = time.split(":").map(Number);
         const slotMinutes = h * 60 + m;
-        // Mindestens 120 Minuten (2 Std.) Vorlaufzeit bei heutigen Buchungen
-        if (slotMinutes <= currentMinutes + 120) {
+        if (slotMinutes <= currentMinutes + MIN_LEAD_TIME_MINUTES) {
           isAvailable = false;
         }
       }
@@ -105,6 +76,7 @@ export async function GET(request: Request) {
     return NextResponse.json(
       {
         date: dateStr,
+        todayStr,
         isDayBlocked,
         blockedReason: isDayBlocked ? blockedReason : null,
         allBooked,
@@ -116,7 +88,10 @@ export async function GET(request: Request) {
         },
       }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
+    if (error instanceof DatabaseUnavailableError) {
+      return NextResponse.json({ error: error.message }, { status: 503 });
+    }
     console.error("[Slots API Error]:", error);
     return NextResponse.json(
       { error: "Fehler beim Laden der Zeitslots" },
